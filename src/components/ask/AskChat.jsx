@@ -260,7 +260,7 @@ export default function AskChat({ className = "", heading: Heading = "h2" }) {
           <ArrowUp className="size-4" />
         </button>
       </form>
-      <p className={`mt-2 text-xs ${styles.muted}`}>AI can make mistakes, so check the sources. Please don&apos;t enter private details.</p>
+      <p className={`mt-2 text-xs ${styles.muted}`}>AI can make mistakes, so check the sources. Questions and answers are saved so I can improve this, so please don&apos;t enter private details.</p>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import Groq from "groq-sdk";
+import { after } from "next/server";
 import { isConnected, streamAnswer } from "../../../lib/ask/answer";
-import { takeQuestion } from "../../../lib/ask/limits";
+import { saveAnswer, takeQuestion } from "../../../lib/ask/limits";
 import { getPassages } from "../../../lib/ask/passages";
 import { searchPassages } from "../../../lib/ask/search";
 
@@ -59,8 +60,17 @@ export async function POST(request) {
   const history = cleanHistory(body.history);
 
   const visitor = request.headers.get("x-real-ip") ?? "local";
-  const limited = isConnected() ? await takeQuestion(visitor) : null;
-  if (limited) return refuse(limited.status, limited.message);
+  const { id, refused } = isConnected() ? await takeQuestion(visitor, question) : {};
+  if (refused) return refuse(refused.status, refused.message);
+
+  // What gets saved once the visitor has the answer, or once they leave
+  const result = { answer: "", sources: [], status: "failed" };
+  let finish;
+  const finished = new Promise((resolve) => (finish = resolve));
+  after(async () => {
+    await finished;
+    await saveAnswer(id, result);
+  });
 
   const abort = new AbortController();
   request.signal.addEventListener("abort", () => abort.abort());
@@ -93,18 +103,19 @@ export async function POST(request) {
         let firstWordMs = null;
         for await (const event of streamAnswer({ question, history, passages, signal: abort.signal })) {
           if (event.type === "text") firstWordMs ??= performance.now() - asked;
+          if (event.type === "text") result.answer += event.text;
+          if (event.type === "cite") {
+            const { title } = passages.find((p) => p.id === event.id);
+            if (!result.sources.includes(title)) result.sources.push(title);
+          }
           if (event.type !== "usage") {
             send(event);
           } else if (firstWordMs === null) {
             send({ type: "error", message: "The assistant had no answer for that. Try asking it another way." });
           } else {
-            send({
-              ...event,
-              type: "done",
-              searchMs,
-              firstWordMs,
-              totalMs: performance.now() - asked,
-            });
+            const totalMs = performance.now() - asked;
+            Object.assign(result, { status: "answered", totalMs, cost: event.cost });
+            send({ ...event, type: "done", searchMs, firstWordMs, totalMs });
           }
         }
       } catch (error) {
@@ -112,6 +123,8 @@ export async function POST(request) {
           console.error("Ask failed:", error?.status ?? "", error?.message);
           send(failure(error));
         }
+      } finally {
+        finish();
       }
       if (!abort.signal.aborted) controller.close();
     },
