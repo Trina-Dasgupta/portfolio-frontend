@@ -2,6 +2,9 @@ import { FaCode } from "react-icons/fa6";
 import { IoCheckmark } from "react-icons/io5";
 
 export const ProjectAboutSection = ({ projectDetail }) => {
+  // Projects without public code are team work projects
+  const roles = projectDetail.gitHubLink ? ["Designed", "Developed"] : ["Contributed"];
+
   return (
     <section className="flex-2 space-y-4 px-4 dark:bg-[#0D1117] bg-white max-[800px]:border dark:border-zinc-800 border-zinc-300 max-[800px]:border-x-0 max-[800px]:py-4">
       <h2 className="font-semibold">About</h2>
@@ -21,14 +24,12 @@ export const ProjectAboutSection = ({ projectDetail }) => {
       </div>
 
       <div className="flex flex-col gap-2 text-sm text-[#858C95] ">
-        <p className="flex items-center gap-2">
-          <IoCheckmark className="size-4 text-green-500" />
-          Designed
-        </p>
-        <p className="flex items-center gap-2">
-          <IoCheckmark className="size-4 text-green-500" />
-          Developed
-        </p>
+        {roles.map((role) => (
+          <p key={role} className="flex items-center gap-2">
+            <IoCheckmark className="size-4 text-green-500" />
+            {role}
+          </p>
+        ))}
       </div>
 
       <div className="border-b border-zinc-300 dark:border-zinc-600"></div>
