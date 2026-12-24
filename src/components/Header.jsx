@@ -5,6 +5,7 @@ import Navbar from "./Navbar";
 import SearchBar from "./SearchBar";
 import Sidebar from "./Sidebar";
 import ThemeToggle from "./ThemeToggle";
+import ViewAsMenu from "./looks/ViewAsMenu";
 
 export default function Header() {
   return (
@@ -30,6 +31,8 @@ export default function Header() {
             <SearchBar />
             <div className="max-md:hidden w-px h-[25px] border dark:border-zinc-800 border-zinc-300 "></div>
             <div className="flex items-center justify-center gap-3 max-[700px]:gap-1.5">
+              {/* Switch between the GitHub, Hugging Face and VS Code looks */}
+              <ViewAsMenu />
               {/* Toggle Dark/Light */}
               <ThemeToggle />
               {/* Side Bar */}

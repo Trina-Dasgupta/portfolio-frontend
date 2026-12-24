@@ -1,6 +1,10 @@
 import { ThemeProvider } from "next-themes";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import Header from "../components/Header.jsx";
+import { LookProvider } from "../components/looks/LookProvider";
+import LookScript from "../components/looks/LookScript";
+import LookShell from "../components/looks/LookShell";
+import { getData } from "../lib/api";
 import "./globals.css";
 
 const inter = Inter({
@@ -65,13 +69,23 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
+export default async function RootLayout({ children }) {
+  const [projects, profile] = await Promise.all([
+    getData("projectsList"),
+    getData("about"),
+  ]);
+  const files = (projects ?? []).map(({ navLink, title }) => ({ navLink, title }));
+
   return (
     <html lang="en" suppressHydrationWarning className={`${inter.variable} ${jetbrains.variable}`}>
       <body className="font-sans antialiased dark:bg-[#0D1117] bg-white relative">
+        <LookScript />
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
-          <Header />
-          {children}
+          <LookProvider>
+            <LookShell githubHeader={<Header />} projects={files} role={profile?.role}>
+              {children}
+            </LookShell>
+          </LookProvider>
         </ThemeProvider>
       </body>
     </html>

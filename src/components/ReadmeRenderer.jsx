@@ -35,6 +35,10 @@ export default function ReadmeRenderer({ content }) {
           }
         />
         <style>{`
+            .markdown-body {
+              background-color: transparent;
+            }
+
             .markdown-body pre {
               overflow-x: auto;
               max-width: 100%;

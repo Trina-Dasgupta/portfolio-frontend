@@ -9,6 +9,7 @@ import { RiScreenshotLine } from "react-icons/ri";
 import ReadmeRenderer from "../../../../components/ReadmeRenderer";
 import ScreenshotLibrary from "./ScreenshotLibrary";
 import Link from "next/link";
+import { getDemo } from "../../../../lib/projects";
 
 export default function ProjectContent({projectDetail}) {
   const [activeTab, setActiveTab] = useState("readme");
@@ -32,7 +33,7 @@ export default function ProjectContent({projectDetail}) {
             Watch overview
           </button>
         )}
-        {liveLink && (
+        {getDemo(liveLink) && (
         <Link href={liveLink} target="_blank" className="p-2 py-1 cursor-pointer hover:bg-blue-700 rounded-lg bg-blue-600 font-semibold text-white flex items-center gap-2">
           <FaExternalLinkAlt className="size-4" />
           View Demo
@@ -53,7 +54,7 @@ export default function ProjectContent({projectDetail}) {
 
       <div className="border border-zinc-300 dark:border-zinc-600 rounded-lg max-[800px]:border-x-0 max-[800px]:rounded-none">
         {/* Tabs */}
-        <div className="p-3 pb-0 flex gap-2 border-b border-zinc-300 dark:border-zinc-600 sticky top-[45px] dark:bg-[#151B23] bg-zinc-100 rounded-t-lg z-[20] max-[800px]:rounded-none">
+        <div className="p-3 pb-0 flex gap-2 border-b border-zinc-300 dark:border-zinc-600 sticky top-[var(--sticky-top,45px)] dark:bg-[#151B23] bg-zinc-100 rounded-t-lg z-[20] max-[800px]:rounded-none">
           <div
             className={`relative pb-1.5 ${
               activeTab === "readme"

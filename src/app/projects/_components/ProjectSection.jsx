@@ -6,6 +6,7 @@ import React, { useMemo, useState } from "react";
 import { FaExternalLinkAlt, FaGithub, FaLock, FaPlay } from "react-icons/fa";
 import { RiStackLine } from "react-icons/ri";
 import Publicbadge from "../../../components/Publicbadge";
+import { getCardImage, getDemo } from "../../../lib/projects";
 import { SearchAndFilters } from "./SearchAndFilters";
 
 export default function ProjectSection({ projectList, languages }) {
@@ -50,7 +51,7 @@ export default function ProjectSection({ projectList, languages }) {
             <button
               onClick={() => {
                 setSearchTerm("");
-                setSelectedLang("all");
+                setSelectedLang("All");
               }}
               className="flex items-center gap-1 text-zinc-500 hover:text-zinc-700 dark:hover:text-zinc-300"
             >
@@ -153,7 +154,7 @@ const ListLayout = ({ filteredRepos }) => {
             </div>
 
             {/* Live Link, or the overview video when there is no public demo */}
-            {item.liveLink && (
+            {getDemo(item.liveLink) && (
             <div className="flex justify-center items-center gap-2 font-mono text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors duration-200">
               <FaExternalLinkAlt className="size-3" />
               <Link
@@ -166,7 +167,7 @@ const ListLayout = ({ filteredRepos }) => {
               </Link>
             </div>
             )}
-            {!item.liveLink && item.videoLink && (
+            {!getDemo(item.liveLink) && item.videoLink && (
               <Link
                 href={`/projects/${item.navLink}#overview`}
                 className="flex justify-center items-center gap-2 font-mono text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors duration-200"
@@ -213,7 +214,7 @@ const GridLayout = ({ filteredRepos }) => {
           {/* Project Image */}
           <div className="relative aspect-video bg-zinc-200 dark:bg-zinc-800 overflow-hidden">
             <Image
-              src={item.image}
+              src={getCardImage(item)}
               alt={item.title}
               fill
               className="object-cover hover:scale-105 transition-transform duration-200"
@@ -250,7 +251,7 @@ const GridLayout = ({ filteredRepos }) => {
             {/* Action Buttons */}
             <div className="flex justify-between items-center gap-3 mt-auto">
               {/* Live Link, or the overview video when there is no public demo */}
-              {item.liveLink && (
+              {getDemo(item.liveLink) && (
               <Link
                 href={item.liveLink}
                 target="_blank"
@@ -258,10 +259,10 @@ const GridLayout = ({ filteredRepos }) => {
                 className="flex items-center gap-2 text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-md transition-colors duration-200 flex-1 justify-center"
               >
                 <FaExternalLinkAlt className="size-3" />
-                <span>Live</span>
+                <span>{getDemo(item.liveLink).label}</span>
               </Link>
               )}
-              {!item.liveLink && item.videoLink && (
+              {!getDemo(item.liveLink) && item.videoLink && (
                 <Link
                   href={`/projects/${item.navLink}#overview`}
                   className="flex items-center gap-2 text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-md transition-colors duration-200 flex-1 justify-center"

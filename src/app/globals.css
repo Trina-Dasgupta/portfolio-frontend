@@ -1,6 +1,27 @@
 @import "tailwindcss";
 
 @custom-variant dark (&:where(.dark, .dark *));
+@custom-variant vscode (&:where([data-look="vscode"], [data-look="vscode"] *));
+
+/* Looks: GitHub is the default, the others recolour the shared page surfaces */
+[data-look-pending] body {
+  visibility: hidden;
+}
+[data-look="huggingface"] {
+  --sticky-top: 56px;
+}
+[data-look="vscode"] {
+  --sticky-top: 80px;
+}
+.dark[data-look="huggingface"] [class*="dark:bg-[#0D1117]"] {
+  background-color: #0b0f19;
+}
+.dark[data-look="vscode"] [class*="dark:bg-[#0D1117]"] {
+  background-color: #1f1f1f;
+}
+.dark[data-look="vscode"] [class*="dark:bg-[#151B23]"] {
+  background-color: #181818;
+}
 
 :root {
   --background: #ffffff;
