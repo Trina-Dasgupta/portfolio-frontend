@@ -7,6 +7,9 @@ export default async function sitemap() {
       url: baseUrl,
     },
     {
+      url: `${baseUrl}/ask`,
+    },
+    {
       url: `${baseUrl}/projects`,
     },
     {

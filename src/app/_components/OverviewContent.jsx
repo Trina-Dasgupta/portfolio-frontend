@@ -1,4 +1,5 @@
 import React from "react";
+import AskChat from "../../components/ask/AskChat";
 import CvDownload from "../../components/CvDownload";
 import { getData } from "../../lib/api";
 import OverviewReadme from "./OverviewReadme";
@@ -18,6 +19,7 @@ export default async function OverviewContent() {
 
   return (
     <div className="flex-3 max-w-4xl">
+      <AskChat className="mb-4 max-[800px]:my-4 max-[800px]:rounded-none max-[800px]:border-x-0" />
       <CvDownload
         cv={cv}
         className="mb-4 rounded-lg border border-zinc-300 dark:border-zinc-600 bg-white dark:bg-[#0D1117] max-[800px]:my-4 max-[800px]:rounded-none max-[800px]:border-x-0"

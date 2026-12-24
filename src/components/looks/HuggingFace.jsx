@@ -11,6 +11,7 @@ import { topics } from "../Navbar";
 import SearchBar from "../SearchBar";
 import Sidebar from "../Sidebar";
 import SocialLinks from "../SocialLinks";
+import AskChat from "../ask/AskChat";
 import CvDownload from "../CvDownload";
 import ThemeToggle from "../ThemeToggle";
 import { filterProjects, getCardImage } from "../../lib/projects";
@@ -41,7 +42,7 @@ export function HuggingFaceHeader() {
           <span className="max-[420px]:hidden">Trina Dasgupta</span>
         </Link>
         <SearchBar />
-        <nav className="ml-auto flex items-center gap-0.5 text-sm max-[1240px]:hidden">
+        <nav className="ml-auto flex items-center gap-0.5 text-sm max-[1390px]:hidden">
           {topics.map(({ name, icon, path }) => {
             const active = path === "/" ? pathname === "/" : pathname.startsWith(path);
             return (
@@ -59,7 +60,7 @@ export function HuggingFaceHeader() {
             );
           })}
         </nav>
-        <div className="flex items-center gap-2 max-[1240px]:ml-auto">
+        <div className="flex items-center gap-2 max-[1390px]:ml-auto">
           <ViewAsMenu />
           <ThemeToggle />
           <Sidebar>
@@ -196,6 +197,7 @@ export function HuggingFaceHome({ profile, projects, cv, pinned, readme, activit
         </div>
       </aside>
       <div className="min-w-0 flex-1 space-y-10">
+        <AskChat />
         <CvDownload cv={cv} className={panel} button={primary} />
         <ProjectGroups projects={projects ?? []} />
         {activity}

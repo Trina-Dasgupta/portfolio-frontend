@@ -11,6 +11,7 @@ import Avatar from "../lib/Avatar";
 import IconButton from "../lib/IconButton";
 import SearchBar from "../SearchBar";
 import Sidebar from "../Sidebar";
+import AskChat from "../ask/AskChat";
 import CvDownload from "../CvDownload";
 import ThemeToggle from "../ThemeToggle";
 import { filterProjects, getCardImage } from "../../lib/projects";
@@ -19,6 +20,7 @@ import ViewAsMenu from "./ViewAsMenu";
 
 const FILES = [
   { name: "README.md", path: "/" },
+  { name: "ask.md", path: "/ask" },
   { name: "projects.json", path: "/projects" },
   { name: "achievements.md", path: "/achievements" },
   { name: "experience.md", path: "/experience" },
@@ -116,7 +118,7 @@ export function VSCodeSide({ projects }) {
 export function VSCodeTabs() {
   const pathname = usePathname();
   const slug = pathname.match(/^\/projects\/([^/]+)/)?.[1];
-  const tabs = slug ? [...FILES.slice(0, 2), { name: `${slug}.md`, path: pathname }, ...FILES.slice(2)] : FILES;
+  const tabs = slug ? [...FILES.slice(0, 3), { name: `${slug}.md`, path: pathname }, ...FILES.slice(3)] : FILES;
   return (
     <nav aria-label="Pages" className={`sticky top-11 z-30 flex h-9 overflow-x-auto border-b text-[13px] [scrollbar-width:none] ${line} ${chrome}`}>
       {tabs.map((t) => {
@@ -169,7 +171,8 @@ export function VSCodeHome({ profile, projects, cv, pinned, readme, activity }) 
         </div>
       </div>
       <p className="mt-4">{profile?.miniDescription}</p>
-      <CvDownload cv={cv} className={`mt-6 border ${line} ${chrome}`} button={primary} />
+      <AskChat className="mt-6" />
+      <CvDownload cv={cv} className={`mt-4 border ${line} ${chrome}`} button={primary} />
       <div className="mt-8 grid gap-10 md:grid-cols-[1fr_1.6fr]">
         <div className="space-y-8">
           <section>

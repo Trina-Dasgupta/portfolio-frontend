@@ -90,7 +90,8 @@ export default function SearchBar() {
 
   useEffect(() => {
     const handleKey = (e) => {
-      if (e.key === "?" || (e.key === "/" && e.shiftKey)) {
+      const typing = e.target.closest?.("input, textarea, select");
+      if (!typing && (e.key === "?" || (e.key === "/" && e.shiftKey))) {
         e.preventDefault();
         setIsActive(true);
       } else if (e.key === "Escape") {

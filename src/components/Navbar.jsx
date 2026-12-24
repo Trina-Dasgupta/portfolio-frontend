@@ -7,7 +7,7 @@ import { GoRepoForked } from "react-icons/go";
 import { HiDotsHorizontal } from "react-icons/hi";
 import { IoBookOutline } from "react-icons/io5";
 import { MdOutlineArticle, MdOutlineBadge } from "react-icons/md";
-import { RiMessage2Line } from "react-icons/ri";
+import { RiMessage2Line, RiQuestionAnswerLine } from "react-icons/ri";
 import { VscRepo } from "react-icons/vsc";
 import {
   Popover,
@@ -25,32 +25,39 @@ export const topics = [
     blockAt: "max-[280px]:block",
   },
   {
+    name: "ask",
+    icon: <RiQuestionAnswerLine className="size-4" />,
+    path: "/ask",
+    hiddenAt: "max-[280px]:hidden",
+    blockAt: "max-[280px]:block",
+  },
+  {
     name: "projects",
     icon: <VscRepo className="size-4" />,
     path: "/projects",
-    hiddenAt: "max-[330px]:hidden",
-    blockAt: "max-[330px]:block",
+    hiddenAt: "max-[350px]:hidden",
+    blockAt: "max-[350px]:block",
   },
   {
     name: "achievements",
     icon: <GoRepoForked className="size-4" />,
     path: "/achievements",
-    hiddenAt: "max-[410px]:hidden",
-    blockAt: "max-[410px]:block",
+    hiddenAt: "max-[505px]:hidden",
+    blockAt: "max-[505px]:block",
   },
   {
     name: "experience",
     icon: <MdOutlineBadge className="size-4" />,
     path: "/experience",
-    hiddenAt: "max-[540px]:hidden",
-    blockAt: "max-[540px]:block",
+    hiddenAt: "max-[635px]:hidden",
+    blockAt: "max-[635px]:block",
   },
   {
     name: "blogs",
     icon: <MdOutlineArticle className="size-4" />,
     path: "/blogs",
-    hiddenAt: "max-[640px]:hidden",
-    blockAt: "max-[640px]:block",
+    hiddenAt: "max-[730px]:hidden",
+    blockAt: "max-[730px]:block",
   },
   // {
   //   name: "consistency",
