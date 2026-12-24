@@ -60,7 +60,7 @@ export async function generateMetadata({ params }) {
             },
           ]
         : [],
-      siteName: "Sahil Portfolio",
+      siteName: "Trina Dasgupta",
     },
     twitter: {
       card: "summary_large_image",

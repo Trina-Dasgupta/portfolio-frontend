@@ -19,10 +19,6 @@ const nextConfig = {
         hostname: "*.githubusercontent.com",
       },
       {
-        protocol: "https",
-        hostname: "dzdw2zccyu2wu.cloudfront.net",
-      },
-      {
         protocol: "http",
         hostname: "localhost",
       },

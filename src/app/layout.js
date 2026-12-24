@@ -47,7 +47,7 @@ export const metadata = {
     title: "Trina Dasgupta — Full-stack Developer Portfolio",
     description:
       "Showcasing projects, skills, and experiences of Trina Dasgupta — crafting modern web applications using React, Node.js, and the MERN stack.",
-    siteName: "Sahil Portfolio",
+    siteName: "Trina Dasgupta",
     type: "website",
     locale: "en_US",
     images: [
