@@ -30,6 +30,10 @@ const nextConfig = {
         protocol: "https", 
         hostname: "api.trinadasgupta.in", 
       },
+      {
+        protocol: "https",
+        hostname: "*.public.blob.vercel-storage.com",
+      },
     ],
   },
 };
