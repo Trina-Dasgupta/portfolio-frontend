@@ -28,7 +28,7 @@ export default function PinnedRespositories({ content }) {
                   {item.title}
                 </p>
               </Link>
-              <Publicbadge />
+              <Publicbadge isPrivate={item.isPrivate} />
             </div>
 
             {/* Desc */}

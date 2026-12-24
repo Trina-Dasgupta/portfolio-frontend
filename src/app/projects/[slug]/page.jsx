@@ -126,7 +126,7 @@ export default async function ProjectShowCase({ params }) {
             <h2 className="font-bold text-xl max-[800px]:text-lg">
               {projectShowcaseContent?.name}
             </h2>
-            <Publicbadge />
+            <Publicbadge isPrivate={!projectShowcaseContent?.gitHubLink} />
           </div>
 
           {/* Right Section */}

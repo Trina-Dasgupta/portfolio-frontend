@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import React, { useMemo, useState } from "react";
-import { FaExternalLinkAlt, FaGithub } from "react-icons/fa";
+import { FaExternalLinkAlt, FaGithub, FaLock, FaPlay } from "react-icons/fa";
 import { RiStackLine } from "react-icons/ri";
 import Publicbadge from "../../../components/Publicbadge";
 import { SearchAndFilters } from "./SearchAndFilters";
@@ -134,7 +134,7 @@ const ListLayout = ({ filteredRepos }) => {
             >
               {item.title}
             </Link>
-            <Publicbadge />
+            <Publicbadge isPrivate={!item.gitHubLink} />
           </div>
 
           {/* Description */}
@@ -152,7 +152,8 @@ const ListLayout = ({ filteredRepos }) => {
               </p>
             </div>
 
-            {/* Live Link */}
+            {/* Live Link, or the overview video when there is no public demo */}
+            {item.liveLink && (
             <div className="flex justify-center items-center gap-2 font-mono text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors duration-200">
               <FaExternalLinkAlt className="size-3" />
               <Link
@@ -164,8 +165,19 @@ const ListLayout = ({ filteredRepos }) => {
                 <p className="max-[500px]:block hidden">Demo</p>
               </Link>
             </div>
+            )}
+            {!item.liveLink && item.videoLink && (
+              <Link
+                href={`/projects/${item.navLink}#overview`}
+                className="flex justify-center items-center gap-2 font-mono text-zinc-600 dark:text-zinc-400 hover:text-blue-600 dark:hover:text-blue-500 transition-colors duration-200"
+              >
+                <FaPlay className="size-3" />
+                Watch overview
+              </Link>
+            )}
 
             {/* GitHub Link */}
+            {item.gitHubLink ? (
             <div className="flex justify-center items-center gap-2">
               <FaGithub className="size-4" />
               <Link
@@ -177,6 +189,12 @@ const ListLayout = ({ filteredRepos }) => {
                 Code
               </Link>
             </div>
+            ) : (
+              <span className="flex justify-center items-center gap-2 text-zinc-500">
+                <FaLock className="size-3" />
+                Private code
+              </span>
+            )}
           </div>
         </div>
       ))}
@@ -213,7 +231,7 @@ const GridLayout = ({ filteredRepos }) => {
               >
                 {item.title}
               </Link>
-              <Publicbadge />
+              <Publicbadge isPrivate={!item.gitHubLink} />
             </div>
 
             {/* Description */}
@@ -231,7 +249,8 @@ const GridLayout = ({ filteredRepos }) => {
 
             {/* Action Buttons */}
             <div className="flex justify-between items-center gap-3 mt-auto">
-              {/* Live Link */}
+              {/* Live Link, or the overview video when there is no public demo */}
+              {item.liveLink && (
               <Link
                 href={item.liveLink}
                 target="_blank"
@@ -241,8 +260,19 @@ const GridLayout = ({ filteredRepos }) => {
                 <FaExternalLinkAlt className="size-3" />
                 <span>Live</span>
               </Link>
+              )}
+              {!item.liveLink && item.videoLink && (
+                <Link
+                  href={`/projects/${item.navLink}#overview`}
+                  className="flex items-center gap-2 text-xs bg-blue-600 hover:bg-blue-700 text-white px-3 py-1.5 rounded-md transition-colors duration-200 flex-1 justify-center"
+                >
+                  <FaPlay className="size-3" />
+                  <span>Watch</span>
+                </Link>
+              )}
 
               {/* GitHub Link */}
+              {item.gitHubLink ? (
               <Link
                 href={item.gitHubLink}
                 target="_blank"
@@ -252,6 +282,12 @@ const GridLayout = ({ filteredRepos }) => {
                 <FaGithub className="size-3" />
                 <span>Code</span>
               </Link>
+              ) : (
+                <span className="flex items-center gap-2 text-xs text-zinc-500 px-3 py-1.5 flex-1 justify-center whitespace-nowrap">
+                  <FaLock className="size-3" />
+                  Private code
+                </span>
+              )}
             </div>
           </div>
         </div>
